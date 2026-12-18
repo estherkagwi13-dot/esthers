@@ -22,15 +22,16 @@ CREATE TABLE bookings (
 	userId UUID,
     eventId UUID,
     ticketTypeId UUID,
-    quantity UUID,
+    quantity INT,
     totalAmount NUMERIC(10,2) DEFAULT 0,
     status VARCHAR(20),
+	bookingDate TIMESTAMP,
     createdAt TIMESTAMP,
     FOREIGN KEY(userId) REFERENCES users (userId)
 );
 
-CREATE TABLE IF NOT EXISTS checkins (
-    checkinId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+CREATE TABLE checkins (
+    checkInId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     ticketId UUID,
     organiserId UUID,
     checkedInAt TIMESTAMP
