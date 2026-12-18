@@ -7,21 +7,20 @@
 --CHECKINS TABLES
 --NOTIFICATIONS TABLES
 
-/*created the tables but dint run them so there are error
+
 CREATE TABLE ticketTypes(
 ticketTypeId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-eventId UUID
-typeName VARCHAR(255)
-price
-quantityAvailable int
+eventId UUID,
+typeName VARCHAR(255),
+ticketPrice NUMERIC(10,2)DEFAULT 0,
+quantityAvailable UUID
 );
 
 CREATE TABLE tickets(
 ticketId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-bookingId UUID
-ticketCode*reference no*
-qrCode*reference*
-status VARCHAR(20)
+bookingId UUID,
+ticketCode VARCHAR(100),
+qrCode TEXT,
+status VARCHAR(20),
 isssuedAt TIMESTAMP
 );
-*/
