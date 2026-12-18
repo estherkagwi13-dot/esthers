@@ -29,7 +29,6 @@ CREATE TABLE bookings (
     createdAt TIMESTAMP,
     FOREIGN KEY(userId) REFERENCES users (userId)
 );
-
 CREATE TABLE checkins (
     checkInId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     ticketId UUID,
