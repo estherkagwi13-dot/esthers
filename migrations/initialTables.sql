@@ -90,7 +90,7 @@ FOREIGN KEY(organiserId) REFERENCES users(userId)
 );
 
 CREATE TABLE notifications(
-notificationId UUID primary key default gen_random_uuid(),
+notificationId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 userId UUID,
 eventId UUID,
 isRead BOOLEAN DEFAULT FALSE,
