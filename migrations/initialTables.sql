@@ -6,7 +6,7 @@
 --TICKETS TABLES-wambo
 --CHECKINS TABLES
 --NOTIFICATIONS TABLES
-CREATE EXTENSIONS IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE events(
 eventId UUID primary key default gen_random_uuid(),
