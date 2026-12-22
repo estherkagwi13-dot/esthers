@@ -50,7 +50,9 @@ CREATE TABLE checkins (
     checkInId UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     ticketId UUID,
     organiserId UUID,
-    checkedInAt TIMESTAMP
+    checkedInAt TIMESTAMP DEFAULT NOW(),
+    FOREIGN KEY(ticketId) REFERENCES tickets (ticketId),
+    FOREIGN KEY(organiserId) REFERENCES users(userId)
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE events(
