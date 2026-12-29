@@ -5,19 +5,21 @@ import chalk from 'chalk'
 import './Database/database.js' //importing the pool file
 
 //update routes 
-//import userRoute from './Routes/userRoute.js'
+import userRoutes from './routes/userRoutes.js'
 
 const app = express()
   
 app.use(express.json())//middleware
 
-//update
+//update app
+app.use('/users',userRoutes)
 /**
- * app.use('./xxx',routefile)
+ * app.use('/xxx',routefile)
  */
-//endpoints
+
+//endpoint
 app.get('/health', (req, res) => {
-    res.json({ status: 'ok' })
+    res.json({ status: 'oky' })
 })
 
 //create a server  
