@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt'
 import { findAllUsers,findUserByRole,findUserById,insertUser,updateUserById,deleteUserById} from "../models/userModels.js";
-//import { sendWelcomeEmail } from './emailService.js';
+import { sendWelcomeEmail } from '../services/emailServices.js';
 
 //all users
 export const  listUsers=async()=>{
@@ -21,7 +21,7 @@ export const getUserById=async(id)=>{
 export const createUser=async(email,fullname,role,passwordHash)=>{
     const hashedPassword=await bcrypt.hash(passwordHash,10)
     const user =await insertUser(email,fullname,role,hashedPassword)
-    //sendWelcomeEmail(user.email,user.fullname)
+    sendWelcomeEmail(user.email,user.fullname)
     return user
 }
 //update user
