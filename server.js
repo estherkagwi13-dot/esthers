@@ -14,6 +14,7 @@ app.use(express.json())//middleware
 //update
 /**
  * app.use('./xxx',routefile)
+ * app.use('./user',userRoutes)
  */
 //endpoints
 app.get('/health', (req, res) => {
