@@ -18,16 +18,16 @@ export const getUserById=async(id)=>{
     return user
 }
 //add user
-export const createUser=async(email,fullname,role,passwordHash)=>{
+export const createUser=async(fullname,email,phoneNumber,passwordHash,role)=>{
     const hashedPassword=await bcrypt.hash(passwordHash,10)
-    const user =await insertUser(email,fullname,role,hashedPassword)
+    const user =await insertUser(fullname,email,phoneNumber,hashedPassword,role)
     sendWelcomeEmail(user.email,user.fullname)
     return user
 }
 //update user
-export const editUser=async(id,fullname,email,role,password)=>{
+export const editUser=async(id,fullname,email,phoneNumber,password,role)=>{
     const hashedPassword=password? await bcrypt.hash(password,10):null
-    const user=await updateUserById(id,fullname,email,role,hashedPassword)
+    const user=await updateUserById(id,fullname,email,phoneNumber,hashedPassword,role)
     return user
 }
 //delete user

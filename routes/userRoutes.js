@@ -10,6 +10,7 @@ route.get('/:id', getUserProfile)
 route.get('/role/:role', getUserByRole)
 route.post('/add-user', addUser)
 route.put('/update/:id', updateUser)
+route.delete('/delete/:id',deleteUser)
 //route.delete('/delete/:id',verifyToken,authorizeRoles('admin'), deleteUser)
 
 export default route

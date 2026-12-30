@@ -68,13 +68,16 @@ export const addUser = async (req, res) => {
 //update a user
 export const updateUser = async (req, res) => {
     const id = req.params.id
-    const { newFullname, newEmail, newRole, newPassword } = req.body
+    const { newFullname, newEmail,newPhoneNumber,newPasswordHash,newRole } = req.body
     try {
-        const user = await editUser(id, newFullname, newEmail, newRole, newPassword)
+        const user = await editUser(id, newFullname, newEmail,newPhoneNumber,  newPasswordHash,newRole)
         if (!user) {
             return res.status(404).json({ error: 'User Not found!!' })
         }
-        return res.json(user)
+        return res.json({
+            message:'User Updated Successfully!!',
+            user
+        })
     } catch (err) {
         if (err.code === '22P02') {
             return res.status(400).json({ error: 'Invalid User Id!!' })
