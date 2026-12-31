@@ -1,4 +1,3 @@
-
 // Check in a guest or ticket at the event
 export const checkIn = async (req, res) => {
   try {
