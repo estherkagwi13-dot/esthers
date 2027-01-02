@@ -30,10 +30,10 @@ export const insertUser = async (fullname, email,phoneNumber,passwordHash,role) 
 }
 
 //update user 
-export const updateUserById = async (id, fullname, email, hashedPassword,role) => {
+export const updateUserById = async (id, fullname, email, phoneNumber,hashedPassword,role) => {
    const result = await pool.query(
-      'UPDATE users SET fullname=COALESCE($1, fullname),email=COALESCE($2, email),passwordHash=COALESCE($3,passwordHash),role=COALESCE($4,role) WHERE  userId=$5 RETURNING *',//just the value for editing
-      [fullname, email, hashedPassword,role, id]
+      'UPDATE users SET fullname=COALESCE($1, fullname),email=COALESCE($2, email),phoneNumber=COALESCE($3,phoneNumber),passwordHash=COALESCE($4,passwordHash),role=COALESCE($5,role) WHERE  userId=$6 RETURNING *',//just the value for editing
+      [fullname, email,phoneNumber, hashedPassword,role, id]
    )
    return result.rows[0]
 }
@@ -82,7 +82,7 @@ export const findUserByResetToken=async(hashedToken)=>{
 //save the new passwordand clear the token since the token can only be used ones
 export const updatePasswordAndClearToken=async(userid,hashedPassword)=>{
    await pool.query(
-      'UPDATE users SET password=$1, resettoken=NULL, resettokenexpires=NULL WHERE userid=$2',
+      'UPDATE users SET passwordHash=$1, resettoken=NULL, resettokenexpires=NULL WHERE userid=$2',
       [hashedPassword,userid]
    )
 }
