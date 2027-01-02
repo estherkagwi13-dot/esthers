@@ -6,13 +6,14 @@ import './Database/database.js' //importing the pool file
 
 //update routes 
 import userRoutes from './routes/userRoutes.js'
-
+import authRoutes from './routes/authRoutes.js'
 const app = express()
   
 app.use(express.json())//middleware
 
 //update app
 app.use('/users',userRoutes)
+app.use('/auth',authRoutes)
 /**
  * app.use('/xxx',routefile)
  */

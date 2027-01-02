@@ -26,4 +26,4 @@ pool.query('SELECT NOW()').catch((err)=>{
     console.log(chalk.bgRedBright(`Database connection failed: ${err.message || err.code}`))
 })
 
-export default pool     
+export default pool      ;
